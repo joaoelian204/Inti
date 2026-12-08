@@ -1,0 +1,120 @@
+schema_version = "0.1"
+
+[[sources]]
+source_id = "senescyt_matricula_uep"
+institution = "SENESCYT"
+product = "Base estadística de matrícula de UEP 2015-2023"
+official_url = "https://www.datosabiertos.gob.ec/dataset/base-de-datos-de-matricula-de-uep-ano-2021"
+access_method = "portal_download"
+format = "xlsx"
+coverage_start = "2015"
+coverage_end = "2023"
+verification_stage = "identified"
+license_status = "requires_review"
+raw_retention = "unknown"
+redistribution = "unknown"
+notes = ["Debe inspeccionarse el XLSX, diccionario y metadatos.", "No asumir granularidad por carrera o cantón."]
+
+[[sources]]
+source_id = "senescyt_oferta_ies"
+institution = "SENESCYT"
+product = "Base de datos de oferta académica de las IES"
+official_url = "https://www.datosabiertos.gob.ec/dataset/base-de-datos-de-oferta-academica-de-ies"
+access_method = "portal_download"
+format = "xlsx"
+verification_stage = "validated"
+license_status = "local_only"
+raw_retention = "allowed"
+redistribution = "metadata_only"
+notes = ["Debe confirmarse cobertura temporal, vigencia y desagregaciones.", "Una oferta histórica no equivale a oferta vigente.", "El portal declara CC BY-NC 2.0 y el perfil CC BY 4.0: solo uso local no comercial."]
+
+[[sources]]
+source_id = "ces_oferta_vigente"
+institution = "CES"
+product = "Visualizador de oferta académica vigente"
+official_url = "https://appcmi.ces.gob.ec/oferta_vigente/manual_usuario_oferta_vigente/"
+access_method = "manual"
+format = "unknown"
+verification_stage = "identified"
+license_status = "requires_review"
+raw_retention = "unknown"
+redistribution = "unknown"
+notes = ["Debe verificar exportación, condiciones de uso y fecha de consulta."]
+
+[[sources]]
+source_id = "inec_enemdu"
+institution = "INEC"
+product = "Encuesta Nacional de Empleo, Desempleo y Subempleo"
+official_url = "https://www.ecuadorencifras.gob.ec/enemdu-2025/"
+access_method = "portal_download"
+format = "mixed"
+verification_stage = "identified"
+license_status = "requires_review"
+raw_retention = "unknown"
+redistribution = "unknown"
+notes = ["Requiere factores de expansión y diseño muestral.", "No asumir representatividad por carrera o cantón."]
+
+[[sources]]
+source_id = "inec_reess"
+institution = "INEC"
+product = "Registro Estadístico de Empleo en la Seguridad Social"
+official_url = "https://www.ecuadorencifras.gob.ec/registro-empleo-seguridad-social/"
+access_method = "portal_download"
+format = "mixed"
+verification_stage = "published"
+license_status = "approved"
+raw_retention = "allowed"
+redistribution = "allowed"
+notes = ["Mide empleo registrado y plazas, no vacantes ni carrera universitaria.", "La página oficial enlaza CC BY 4.0."]
+
+[[sources]]
+source_id = "inec_reem"
+institution = "INEC"
+product = "Registro Estadístico de Empresas"
+official_url = "https://anda.inec.gob.ec/anda5/index.php/catalog/1103/related-materials"
+access_method = "portal_download"
+format = "mixed"
+verification_stage = "identified"
+license_status = "requires_review"
+raw_retention = "unknown"
+redistribution = "unknown"
+notes = ["Empresas y actividad económica no equivalen a vacantes por profesión."]
+
+[[sources]]
+source_id = "mdt_salarios_sectoriales"
+institution = "Ministerio del Trabajo"
+product = "Tablas sectoriales de salarios mínimos"
+official_url = "https://www.trabajo.gob.ec/biblioteca/"
+access_method = "portal_download"
+format = "pdf"
+verification_stage = "identified"
+license_status = "requires_review"
+raw_retention = "unknown"
+redistribution = "unknown"
+notes = ["Es referencia normativa, no salario observado de una carrera."]
+
+[[sources]]
+source_id = "caces_acreditacion"
+institution = "CACES"
+product = "Evaluación y acreditación de carreras e instituciones"
+official_url = "https://www.caces.gob.ec/evaluacion-externa-con-fines-de-acreditacion/"
+access_method = "manual"
+format = "unknown"
+verification_stage = "identified"
+license_status = "requires_review"
+raw_retention = "unknown"
+redistribution = "unknown"
+notes = ["No se ha confirmado un dataset histórico único por carrera."]
+
+[[sources]]
+source_id = "epn_rendicion_2023"
+institution = "Escuela Politécnica Nacional"
+product = "Informe de Rendición de Cuentas 2023"
+official_url = "https://webhistorico.epn.edu.ec/wp-content/uploads/2024/05/Informe_RDC_2023_v3_VF.pdf#page=29"
+access_method = "report"
+format = "pdf"
+verification_stage = "identified"
+license_status = "requires_review"
+raw_retention = "unknown"
+redistribution = "unknown"
+notes = ["Cifras institucionales; no representan el total nacional.", "Conservar denominaciones originales hasta validar equivalencias."]
