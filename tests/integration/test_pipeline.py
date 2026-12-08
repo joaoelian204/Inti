@@ -7,6 +7,7 @@ from inti_api.app import create_app
 from inti_pipeline.extract import load_receipt
 from inti_pipeline.http import OfficialClient
 from inti_pipeline.releases import manifests
+from inti_pipeline.reporting import update_readme
 from inti_pipeline.runner import run_source
 from inti_sdk import IntiClient
 
@@ -82,6 +83,21 @@ def test_readonly_api_pagination_download_and_sdk(project):
         with IntiClient(transport=client._transport, base_url="http://testserver") as sdk:
             assert len(sdk.series()) == 4
             assert sdk.to_polars("inec_reess").height == 4
+
+
+def test_report_updates_coverage_and_verified_data(project):
+    run_source(project, "inec_reess")
+    (project / "README.md").write_text(
+        "# Prueba\n\n"
+        "<!-- inti-status:start -->\n<!-- inti-status:end -->\n\n"
+        "<!-- inti-summary:start -->\n<!-- inti-summary:end -->\n"
+    )
+    update_readme(project)
+    text = (project / "README.md").read_text()
+    assert "| inec_reess | published | 4 | 2026-03 |" in text
+    assert "Sin datos locales" in text
+    assert "Empleo registrado" in text
+    assert "1.000" in text
 
 
 def test_public_profile_excludes_unreviewed_license(project):

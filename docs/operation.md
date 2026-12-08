@@ -18,7 +18,7 @@ INTI_ROOT permite usar otra raíz explícita. INTI_PROFILE=local habilita la con
 
 ## Actualización del README
 
-inti pipeline run ejecuta inti report al terminar, incluso cuando alguna fuente falla. El informe reemplaza únicamente el bloque entre los marcadores inti-status. Las cifras provienen de manifiestos, no de texto escrito manualmente.
+inti pipeline run ejecuta inti report al terminar, incluso cuando alguna fuente falla. El informe reemplaza únicamente los bloques entre los marcadores inti-status e inti-summary. La cobertura proviene de manifiestos y reportes; las cifras verificadas, de los releases locales. Nada se escribe manualmente.
 
 ## Automatización
 
