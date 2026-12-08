@@ -1,0 +1,10 @@
+[project]
+name = "inti-core"
+version = "0.1.0.dev0"
+description = "Dominio y reglas de publicación de Inti sin dependencias externas."
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"

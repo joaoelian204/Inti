@@ -1,0 +1,5 @@
+[project]
+name = "Inti"
+version = "0.1.0.dev0"
+registry = "config/data_sources.toml"
+indicators = "config/indicators"

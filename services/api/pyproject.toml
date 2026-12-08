@@ -1,0 +1,10 @@
+[project]
+name = "inti-api"
+version = "0.1.0.dev0"
+description = "API de solo lectura para el catálogo Inti."
+requires-python = ">=3.12"
+dependencies = ["inti-core", "inti-pipeline", "fastapi>=0.115", "uvicorn>=0.32"]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
