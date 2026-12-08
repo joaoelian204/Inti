@@ -41,9 +41,11 @@ La primera ejecución descarga los originales desde SENESCYT e INEC y requiere i
 - Reportes de ejecución y actualización automática de esta sección del README.
 - Pruebas unitarias/integración, pruebas Chromium, lint, tipos del core/CLI, documentación y CI.
 
-## Estado de los datos
+## Cobertura del pipeline
 
-El siguiente bloque se genera desde los manifiestos y reportes locales mediante `uv run inti report`. No representa disponibilidad en una instalación nueva.
+Esta tabla no muestra los valores observados: indica si cada fuente registrada ya tiene conector, ejecución registrada y release disponible. Las fuentes en `pendiente` están identificadas en el registro, pero todavía no se integran al pipeline.
+
+El bloque se genera desde los manifiestos y reportes locales mediante `uv run inti report`. No representa disponibilidad en una instalación nueva: en un clon limpio hay que ejecutar el pipeline para crear los releases.
 
 <!-- inti-status:start -->
 | Fuente | Estado de ejecución | Filas | Corte |
@@ -60,6 +62,33 @@ El siguiente bloque se genera desde los manifiestos y reportes locales mediante 
 <!-- inti-status:end -->
 
 `validated_local` significa validación técnica para consulta local no comercial. `published` significa dataset disponible en GOLD para el perfil público; **no significa desplegado en internet**. Las fuentes restantes conservan estado pendiente hasta integrar y validar sus recursos.
+
+## Datos verificados
+
+Este bloque también se genera desde los releases locales. Muestra cifras descriptivas de la oferta y del contexto laboral; no es un ranking de carreras, instituciones ni una recomendación.
+
+<!-- inti-summary:start -->
+### Oferta académica
+
+- Corte: 2025-02-05
+- Filas: 20.045
+- Instituciones: 293
+- Denominaciones de carrera distintas: 5.715
+- Provincias: 24 · Cantones: 182
+- Distribución por modalidad: PRESENCIAL 12.966 · SEMIPRESENCIAL 2.782 · EN LÍNEA 2.107 · HIBRIDA 1.344 · DISTANCIA 379 · DUAL 244 · A DISTANCIA 222 · VIRTUAL 1
+- Filas por provincia (mayor conteo; describe oferta, no calidad): PICHINCHA 5.875 · GUAYAS 4.248 · AZUAY 1.493 · MANABÍ 1.408 · TUNGURAHUA 1.147
+
+### Contexto laboral nacional (REESS)
+
+| Indicador | Unidad | 2026-03 | 2026-04 | 2026-05 |
+|---|---|---:|---:|---:|
+| Empleo registrado | personas | 3’391.324 | 3’401.170 | 3’409.283 |
+| Plazas de empleo registrado | plazas | 3’454.849 | 3’466.480 | 3’475.082 |
+| Masa salarial | USD | 2.608’777.366 | 2.611’020.355 | 2.611’396.438 |
+| Salario promedio por plaza | USD por plaza | 842,5 | 840,0 | 837,7 |
+
+Estas cifras describen los releases locales. No son un ranking de carreras, instituciones ni una recomendación.
+<!-- inti-summary:end -->
 
 La oferta tiene corte **2025-02-05**. Sus 20.045 filas no son estudiantes ni un total de carreras únicas. Los estados VIGENTE/NO VIGENTE se conservan exactamente como aparecen al corte. La tabla REESS consultada contiene cuatro indicadores y tres meses; no se fabrica una serie histórica más larga.
 
