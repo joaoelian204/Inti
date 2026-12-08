@@ -1,0 +1,23 @@
+site_name: Inti
+site_description: Educación superior y mercado laboral del Ecuador
+docs_dir: docs
+site_dir: site
+theme:
+  name: mkdocs
+  locale: es
+nav:
+  - Inicio: README.md
+  - Implementación: implementation.md
+  - Arquitectura: architecture.md
+  - Operación: operation.md
+  - Fuentes verificadas: source_notes/verified.md
+  - Gobernanza: data_governance.md
+  - Metodología:
+      - Principios: methodology/README.md
+      - Oferta académica: methodology/offer.md
+      - REESS: methodology/reess.md
+  - API y SDK: api/README.md
+  - Diccionario: data_dictionary/README.md
+  - Roadmap: roadmap.md
+  - Decisiones: adr/0001-monolito-modular.md
+  - Plan base: plan-maestro/README.md
