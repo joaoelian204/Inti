@@ -1,0 +1,15 @@
+indicator_id = "epn_graduates_software_related"
+name = "Graduados reportados en denominaciones relacionadas con software"
+description = "Conteo institucional reportado por la EPN para filas de carrera o tecnología conservadas como denominaciones originales."
+question = "¿Qué cifras de graduación reporta la EPN para estas denominaciones?"
+formula = "Suma de registros reportados por denominación y periodo en la tabla institucional."
+unit = "registros institucionales reportados"
+population_reference = "Graduados reportados en el informe institucional de la EPN"
+unit_of_analysis = "fila institucional por denominación y periodo"
+source_ids = ["epn_rendicion_2023"]
+publication_status = "experimental"
+territorial_coverage = "EPN"
+limitations = ["No es una cifra nacional.", "No estima empleabilidad, salario ni demanda.", "No mezcla automáticamente Software, Desarrollo de software y Tecnologías de la Información."]
+allowed_interpretation = "Describe cifras publicadas por una institución para denominaciones concretas."
+forbidden_interpretation = "No permite concluir saturación, salario, empleabilidad ni equivalencia nacional."
+version = "0.1"

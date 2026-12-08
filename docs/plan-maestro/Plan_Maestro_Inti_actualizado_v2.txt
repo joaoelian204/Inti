@@ -1,0 +1,1234 @@
+================================================================================
+PROYECTO: INTI
+Observatorio Abierto de Educación Superior y Mercado Laboral del Ecuador
+Plan Maestro actualizado: producto, datos, metodología, arquitectura y gobernanza
+Versión: 2.0
+Fecha de actualización: 7 de diciembre de 2026
+================================================================================
+
+0. RESUMEN EJECUTIVO
+--------------------------------------------------------------------------------
+
+Inti es una infraestructura abierta de datos y análisis que integra, documenta,
+armoniza y presenta información pública sobre educación superior y mercado
+laboral en Ecuador.
+
+Su propósito es ayudar a estudiantes, familias, investigadores, docentes,
+instituciones y desarrolladores a comprender la evolución de las carreras, la
+oferta académica, la matrícula, la titulación, las ocupaciones, el empleo, los
+ingresos y las diferencias territoriales.
+
+Inti NO es:
+- Un sistema que predice con certeza qué carrera tendrá empleo en el futuro.
+- Un ranking definitivo de carreras "buenas" y "malas".
+- Un sistema que asigna automáticamente una ocupación a cada persona por su
+  título universitario.
+- Una herramienta que declara que una carrera está saturada solo porque crece
+  el número de graduados.
+- Una fuente primaria que sustituye a INEC, SENESCYT, CES, CACES o MDT.
+
+Inti SÍ es:
+- Un observatorio que consolida información de distintas fuentes oficiales.
+- Un proceso reproducible para limpiar, transformar, validar y versionar datos.
+- Un catálogo que informa qué datos existen, qué miden y qué limitaciones tienen.
+- Un explorador público para consultar carreras y sus contextos educativos,
+  laborales y territoriales.
+- Una infraestructura reutilizable mediante datasets abiertos, API, SDK y
+  notebooks, respetando las licencias de cada fuente.
+
+Principio rector:
+"Publicar únicamente lo que los datos permiten sostener; documentar claramente
+lo que no se puede medir o concluir".
+
+La visión original se conserva. El alcance se implementará progresivamente para
+evitar indicadores engañosos y asegurar que cada publicación sea verificable.
+
+
+1. IDENTIDAD, PROBLEMA Y OBJETIVOS
+--------------------------------------------------------------------------------
+
+Nombre:
+Inti.
+
+Significado:
+Inti significa "Sol" en kichwa. La identidad representa claridad, conocimiento
+y acceso a información útil para tomar decisiones fundamentadas.
+
+Problema:
+La información educativa y laboral ecuatoriana se encuentra distribuida entre
+instituciones, registros administrativos, encuestas, informes y portales. Los
+formatos, clasificaciones, periodos, niveles geográficos y metodologías no
+siempre coinciden. Para una persona común o un investigador puede ser difícil
+encontrar, interpretar y relacionar correctamente esa información.
+
+Objetivo general:
+Construir un observatorio abierto, verificable y sostenible que permita explorar
+la relación entre educación superior y mercado laboral ecuatoriano sin confundir
+correlación con causalidad ni presentar estimaciones como hechos observados.
+
+Objetivos específicos:
+1. Integrar información de oferta académica, matrícula, graduación y otras
+   estadísticas de educación superior.
+2. Integrar información laboral sobre ocupación, empleo, ingresos, empleo formal,
+   actividad económica y territorio, según la cobertura de cada fuente.
+3. Conservar las denominaciones originales de carreras, programas, títulos e
+   instituciones, además de crear categorías normalizadas documentadas.
+4. Construir correspondencias transparentes entre campos de estudio, carreras,
+   ocupaciones y actividades económicas.
+5. Publicar datasets procesados, diccionarios, metodología, API, SDK y análisis
+   reproducibles.
+6. Facilitar la exploración de información para estudiantes y familias sin
+   emitir recomendaciones deterministas.
+7. Permitir que terceros reutilicen los datos para investigaciones, proyectos,
+   aplicaciones y políticas públicas.
+
+Públicos principales:
+- Estudiantes de bachillerato y familias.
+- Estudiantes universitarios y graduados.
+- Docentes, investigadores y tesistas.
+- Instituciones educativas y organizaciones públicas.
+- Desarrolladores, periodistas de datos y organizaciones de la sociedad civil.
+
+
+2. PRODUCTO Y EXPERIENCIA DE USUARIO
+--------------------------------------------------------------------------------
+
+El producto tiene dos superficies complementarias:
+
+A. Explorador público:
+Interfaz accesible para consultar una carrera, institución, territorio o
+indicador. Debe presentar explicaciones comprensibles, gráficos, tablas,
+periodos, fuentes, cobertura y advertencias metodológicas.
+
+B. Infraestructura para reutilización:
+Datasets descargables, API de solo lectura, SDK de Python, diccionarios,
+notebooks y documentación para que terceros puedan reproducir los análisis.
+
+2.1. Exploración de una carrera
+
+El usuario puede buscar una carrera o programa y consultar:
+
+- Nombre oficial tal como aparece en la fuente.
+- Institución que la oferta, nivel, modalidad, sede y ubicación, cuando estén
+  disponibles.
+- Campo de conocimiento o familia disciplinar normalizada.
+- Oferta académica vigente e histórica, si la fuente lo permite.
+- Matrícula por periodo y otras variables publicadas.
+- Graduados o títulos registrados, identificando correctamente qué unidad mide
+  cada fuente.
+- Ocupaciones potencialmente relacionadas, con una explicación de la
+  correspondencia y su nivel de confianza.
+- Contexto del mercado laboral: empleo, ingresos, ocupación, actividad
+  económica y empleo formal, sin atribuir automáticamente esos indicadores a
+  los graduados de una carrera.
+- Distribución territorial de la oferta y de la actividad económica.
+- Evolución histórica y cambios metodológicos relevantes.
+
+2.2. Cuatro dimensiones de consulta
+
+Dimensión 1 - Educación:
+Oferta, institución, modalidad, matrícula, graduación y evolución histórica.
+Cada indicador debe señalar si corresponde a carrera, programa, campo amplio,
+institución o nivel educativo.
+
+Dimensión 2 - Trabajo:
+Ocupación, condición de actividad, empleo adecuado, subempleo, desempleo,
+ingresos laborales y empleo registrado. Se debe indicar la población de
+referencia y si la información es de encuesta o de registro administrativo.
+
+Dimensión 3 - Territorio:
+Comparaciones nacionales, provinciales, urbanas/rurales, ciudades o cantones
+solo cuando la fuente tenga cobertura y representatividad adecuadas. Un dato
+empresarial por cantón no equivale a una vacante para una profesión específica.
+
+Dimensión 4 - Evolución:
+Series históricas, variaciones y tendencias observadas. Las rupturas
+metodológicas, cambios de clasificación y años no comparables deben mostrarse
+explícitamente.
+
+2.3. Diagnóstico explicativo
+
+Se conserva el concepto "Tiene salida, pero depende de...", pero se transforma
+en una explicación basada en evidencia disponible.
+
+Ejemplos de mensajes válidos:
+- "La oferta académica de esta familia se concentra en determinadas provincias".
+- "La actividad económica relacionada muestra presencia en estos territorios".
+- "La encuesta permite estimar indicadores laborales para el grupo analizado,
+  pero la muestra no es suficiente para publicar un resultado por carrera".
+- "Se observa un aumento de graduados en la fuente consultada; esto por sí solo
+  no demuestra saturación laboral".
+- "No hay información pública suficiente para estimar el salario de esta carrera
+  con el nivel de detalle solicitado".
+
+No mostrar conclusiones como:
+- "Esta carrera está saturada" sin una metodología robusta y evidencia suficiente.
+- "Esta carrera garantiza empleo".
+- "El salario de un ingeniero de software en Manta es X" si la fuente solo mide
+  salarios generales del cantón o del sector.
+- "Las empresas de este cantón necesitan X profesionales" si solo se conoce el
+  número de empresas por actividad económica.
+
+
+3. DISPONIBILIDAD DE DATOS Y FUENTES VERIFICADAS
+--------------------------------------------------------------------------------
+
+IMPORTANTE:
+La disponibilidad de una página o de un archivo no significa que todas las
+variables, desagregaciones o series estén verificadas. Antes de implementar un
+indicador se debe descargar y revisar el archivo original, su diccionario, sus
+metadatos y su licencia. El registro de fuentes debe diferenciar:
+IDENTIFICADO, DESCARGADO, INSPECCIONADO, VALIDADO y PUBLICADO.
+
+3.1. SENESCYT - Matrícula de universidades y escuelas politécnicas
+
+Fuente identificada:
+"Base estadística de matrícula de UEP 2015-2023".
+
+Información verificada en el portal de Datos Abiertos Ecuador:
+- Archivo XLSX y documentos PDF de diccionario y perfil de metadatos.
+- Periodo anunciado: 2015-2023.
+- Fecha de actualización publicada: 28 de abril de 2025.
+- Licencia indicada en el portal: Creative Commons Non-Commercial (Any).
+
+Uso previsto:
+- Construir series históricas de matrícula en el ámbito exacto que permitan los
+  campos del archivo.
+- Conservar institución, programa/carrera, nivel, periodo y ubicación cuando
+  estén presentes.
+- Comparar tendencias sin asumir que todas las categorías son equivalentes.
+
+Pendiente obligatorio:
+- Descargar e inspeccionar el XLSX y su diccionario.
+- Confirmar granularidad real: carrera, institución, campo, provincia, modalidad
+  u otras dimensiones.
+- Verificar definiciones, valores nulos, duplicados y cambios entre años.
+- Confirmar si las observaciones representan estudiantes únicos, registros de
+  matrícula u otra unidad estadística.
+
+No afirmar que existe matrícula nacional por carrera/cantón hasta verificarlo
+directamente en el archivo.
+
+Enlace:
+https://www.datosabiertos.gob.ec/dataset/base-de-datos-de-matricula-de-uep-ano-2021
+
+3.2. SENESCYT - Oferta académica de las IES
+
+Fuente identificada:
+"Base de datos de oferta académica de las IES".
+
+Información verificada:
+- El portal describe un XLSX con carreras y programas de las instituciones de
+  educación superior, junto con diccionario y metadatos PDF.
+- Fecha de actualización publicada: 6 de marzo de 2025.
+- Licencia indicada en el portal: Creative Commons Non-Commercial.
+
+Uso previsto:
+- Catálogo de programas y carreras.
+- Identificadores institucionales y denominaciones originales.
+- Normalización de niveles, campos y modalidades cuando las variables existan.
+
+Pendiente:
+- Descargar e inspeccionar el archivo y confirmar cobertura temporal, estado de
+  vigencia y desagregaciones.
+- No asumir que una oferta histórica equivale a una oferta actualmente vigente.
+
+Enlace:
+https://www.datosabiertos.gob.ec/dataset/base-de-datos-de-oferta-academica-de-ies
+
+3.3. CES - Visualizador de oferta académica vigente
+
+El Consejo de Educación Superior dispone de un visualizador con filtros que
+incluyen nivel, programa/carrera, campo amplio, modalidad, provincia y cantón,
+además de opciones de exportación.
+
+Uso previsto:
+- Contrastar y explorar oferta vigente.
+- Complementar el catálogo de SENESCYT.
+- Registrar fecha de consulta y versión de la información descargada.
+
+Pendiente:
+- Verificar condiciones de uso, estructura de exportación y disponibilidad de
+  series históricas.
+- No asumir que el visualizador constituye una serie histórica completa.
+
+Manual:
+https://appcmi.ces.gob.ec/oferta_vigente/manual_usuario_oferta_vigente/
+
+3.4. INEC - ENEMDU
+
+La Encuesta Nacional de Empleo, Desempleo y Subempleo es una encuesta de hogares
+que permite analizar empleo, ocupación, ingresos y otras características de la
+población.
+
+Variables identificadas en documentación y diccionarios consultados:
+- Ocupación principal y grupo ocupacional.
+- Rama de actividad económica.
+- Categoría ocupacional.
+- Ingresos laborales.
+- Título superior obtenido, mediante variable de título codificada (por ejemplo,
+  p12b en documentación de ENEMDU 2023).
+- Factor de expansión y variables de diseño muestral.
+
+Reglas obligatorias:
+- Aplicar los factores de expansión oficiales para estimaciones poblacionales.
+- Utilizar el diseño muestral (estratos, conglomerados y pesos) para errores
+  estándar, intervalos de confianza y coeficientes de variación cuando aplique.
+- No tratar el número de registros de la muestra como cantidad de personas en
+  Ecuador.
+- No publicar estimaciones por carrera o territorio si el tamaño de muestra y
+  la precisión no son suficientes.
+- Diferenciar ingreso laboral de asalariados, ingreso de trabajadores
+  independientes y salario neto de un empleado.
+- No presentar el ingreso laboral como salario contractual o salario neto.
+
+Cobertura geográfica:
+La metodología de diseño muestral ENEMDU 2025/2026 consultada establece:
+- Mensual: nacional y urbano/rural.
+- Trimestral: nacional, urbano/rural y cinco ciudades principales.
+- Anual: nacional, urbano/rural, cinco ciudades principales y 24 provincias.
+
+Esto NO implica representatividad por cantón ni por carrera. La precisión de
+subgrupos depende del tamaño de muestra y del diseño.
+
+Rupturas y comparabilidad:
+- INEC documenta cambios metodológicos entre 2020 y mayo de 2021 y procesos de
+  recalculo para mantener comparabilidad.
+- La clasificación de títulos profesionales cambia entre periodos: la guía
+  consultada señala una clasificación para 2007-2015 y una clasificación
+  nacional de títulos profesionales desde marzo de 2016.
+- También deben registrarse las versiones de CIUO y CIIU y sus homologaciones.
+
+Uso previsto:
+- Contexto laboral de grupos de población y, si el tamaño de muestra lo permite,
+  análisis exploratorio de personas que declaran títulos superiores.
+- Estimaciones de ingresos y condición laboral únicamente con precisión
+  estadística suficiente y metodología documentada.
+
+Enlaces:
+https://www.ecuadorencifras.gob.ec/enemdu-2025/
+https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Trimestre_I/2026_I_Metodologia_ENEMDU.pdf
+
+3.5. INEC - REESS (Registro Estadístico de Empleo en la Seguridad Social)
+
+El REESS utiliza registros administrativos relacionados con empleo registrado,
+plazas y remuneraciones de personas afiliadas a la seguridad social.
+
+Variables y desagregaciones documentadas:
+- Empleo registrado.
+- Plazas de empleo registrado.
+- Sueldos y masa salarial.
+- Sector de afiliación.
+- Actividad económica.
+- Desagregaciones geográficas que pueden incluir provincia y cantón.
+- Otras variables demográficas según producto estadístico.
+
+Limitaciones:
+- Mide empleo registrado dentro del alcance de los registros administrativos,
+  no todo el empleo del país.
+- No identifica de forma general la carrera universitaria de cada trabajador
+  en las tablas públicas consultadas.
+- Una persona puede ocupar más de una plaza; empleo y plazas no son unidades
+  intercambiables.
+- No equivale a demanda laboral abierta ni a vacantes disponibles.
+
+Uso previsto:
+- Contextualizar empleo formal, plazas y remuneraciones por territorio y
+  actividad económica.
+- No atribuir directamente el salario medio de una actividad a una carrera.
+
+Enlaces:
+https://www.ecuadorencifras.gob.ec/registro-empleo-seguridad-social/
+https://www.ecuadorencifras.gob.ec/documentos/web-inec/Bibliotecas/Libros/Caracterizacion_y_homologacion_de_los_registros_de_empleo_y_empresas.pdf
+
+3.6. INEC - REEM (Registro Estadístico de Empresas)
+
+El REEM ofrece información estadística de empresas, establecimientos y
+actividad económica, con desagregaciones territoriales y sectoriales según la
+edición y el producto publicado.
+
+Cambio de denominación:
+A partir de la edición 2023, con año de referencia 2022, el DIEE pasó a
+denominarse REEM.
+
+Uso previsto:
+- Analizar distribución territorial de empresas y establecimientos.
+- Observar actividad económica, tamaño empresarial y empleo/plazas reportadas
+  cuando el producto lo incluya.
+- Contextualizar ecosistemas productivos por provincia y cantón.
+
+Limitaciones:
+- Una empresa de una actividad económica no necesariamente contrata una
+  ocupación específica.
+- El número de empresas no es número de vacantes.
+- El empleo reportado no identifica automáticamente el título universitario
+  de las personas.
+
+Recursos identificados:
+https://anda.inec.gob.ec/anda5/index.php/catalog/1103/related-materials
+
+3.7. MDT - Ministerio del Trabajo
+
+Las tablas sectoriales de salarios mínimos contienen pisos legales por sector
+y estructura ocupacional.
+
+Uso previsto:
+- Referencia normativa de remuneraciones mínimas por estructura ocupacional,
+  cuando corresponda.
+- Contexto regulatorio y comparación con otras fuentes.
+
+Limitación:
+- Un salario mínimo sectorial NO es el salario promedio o mediano observado de
+  los graduados de una carrera.
+- No debe presentarse como salario real del mercado.
+
+Biblioteca:
+https://www.trabajo.gob.ec/biblioteca/
+
+Referencia localizada para 2025:
+https://www.trabajo.gob.ec/wp-content/uploads/downloads/2025/01/ACUERDO-MINISTERIAL-MDT-2024-301.pdf
+
+3.8. CACES - Acreditación y evaluación
+
+El CACES publica información sobre procesos de evaluación, acreditación y
+acompañamiento de carreras e instituciones.
+
+Uso previsto:
+- Mostrar el estado de acreditación o evaluación únicamente cuando exista un
+  registro oficial verificable, con institución, carrera, resolución y fecha.
+- Diferenciar acreditación institucional de evaluación/acreditación de carrera.
+
+Limitación:
+- No se ha confirmado en esta revisión un dataset histórico único y abierto que
+  contenga todos los estados de acreditación por carrera. Puede requerirse
+  extracción de resoluciones y registros oficiales.
+
+Enlaces:
+https://www.caces.gob.ec/acompanamiento-carreras/
+https://www.caces.gob.ec/evaluacion-externa-con-fines-de-acreditacion/
+
+3.9. Vacantes y demanda laboral
+
+Se identificaron portales y reportes del Ministerio del Trabajo, incluido
+Encuentra Empleo y boletines del mercado laboral.
+
+Estado:
+- No se ha confirmado una base pública histórica completa ni una API abierta
+  con vacantes, ocupación, perfil, ubicación y fechas que permita construir
+  series nacionales comparables.
+- Se debe investigar la posibilidad de convenios, solicitudes de información
+  o datasets publicados.
+- Si se incorporan portales privados, deben respetarse sus términos de uso,
+  privacidad y restricciones de extracción.
+
+No afirmar que Inti mide demanda de contratación por carrera mientras no exista
+una fuente adecuada de vacantes o contrataciones por ocupación.
+
+
+4. MODELO CONCEPTUAL Y REGLAS METODOLÓGICAS
+--------------------------------------------------------------------------------
+
+4.1. Entidades que no deben confundirse
+
+Inti debe mantener separadas estas entidades:
+- Campo de conocimiento.
+- Carrera o programa académico.
+- Título otorgado o registrado.
+- Persona que posee uno o varios títulos.
+- Ocupación desempeñada.
+- Actividad económica de la empresa o unidad productiva.
+- Puesto o plaza de empleo.
+- Vacante publicada.
+
+No existe equivalencia automática entre ellas.
+
+Ejemplo:
+Una persona graduada de Ingeniería de Software puede trabajar como
+desarrolladora, analista, docente, consultora, administradora de sistemas o en
+una actividad no relacionada con su título. Por tanto, el título no determina
+por sí solo la ocupación.
+
+4.2. Matriz de correspondencias
+
+Crear una matriz versionada y revisable que conecte:
+- CINE-F: campos de educación y formación.
+- Clasificación nacional de títulos/carreras usada por la fuente.
+- CIUO-08: ocupaciones, cuando la clasificación aplicable sea esa versión.
+- CIIU: actividades económicas, con revisión y versión identificadas.
+
+Cada relación debe incluir:
+- Código y denominación originales.
+- Código y denominación normalizados.
+- Tipo de relación: directa, probable, amplia o contextual.
+- Justificación y evidencia.
+- Nivel de confianza.
+- Fuente de la correspondencia.
+- Fecha de vigencia y versión.
+- Responsable de revisión.
+
+No construir equivalencias de forma automática solo por similitud de nombres.
+Las correspondencias amplias deben mostrarse como tales.
+
+4.3. Unidades estadísticas
+
+Distinguir expresamente:
+- Matrículas: registros de matrícula o estudiantes, según definición de la fuente.
+- Títulos registrados: registros administrativos de títulos, no necesariamente
+  personas únicas.
+- Graduados: personas que culminaron un programa, según definición de la fuente.
+- Personas con título: población que declara o registra poseer un título.
+- Empleo: personas ocupadas o empleo registrado, según fuente.
+- Plazas: puestos de trabajo registrados; pueden existir varias plazas por
+  persona.
+- Vacantes: puestos anunciados para contratación.
+
+Nunca restar graduados de plazas para calcular desempleo.
+
+4.4. Indicadores de mercado laboral
+
+Cada indicador debe especificar:
+- Fórmula.
+- Población de referencia.
+- Unidad de análisis.
+- Fuente y periodo.
+- Factor de expansión y diseño muestral, si corresponde.
+- Cobertura geográfica.
+- Tamaño de muestra no ponderado.
+- Estimación ponderada.
+- Error estándar, intervalo de confianza y coeficiente de variación, cuando
+  corresponda.
+- Reglas de supresión para muestras pequeñas.
+
+La mediana de ingresos es preferible cuando la distribución es asimétrica, pero
+no debe publicarse si la muestra es insuficiente. Separar asalariados,
+independientes y otras categorías relevantes.
+
+4.5. Saturación y presión laboral
+
+Inti no debe emitir una etiqueta definitiva de "saturación" a partir de una
+sola variable.
+
+Una evaluación exploratoria puede considerar, si hay información comparable:
+- Flujo de nuevos títulos o graduados.
+- Stock de personas con título, si existe.
+- Empleo y desempleo de grupos comparables.
+- Subempleo y empleo adecuado.
+- Ingresos laborales.
+- Vacantes o contrataciones por ocupación, si se obtienen datos válidos.
+- Evolución temporal y distribución territorial.
+
+Clasificaciones prudentes:
+- Señales de expansión.
+- Señales de estabilidad.
+- Señales de presión laboral.
+- Evidencia mixta.
+- Información insuficiente.
+
+Estas categorías describen señales observadas, no garantizan el futuro ni
+constituyen un diagnóstico causal. Se debe publicar la metodología y evitar
+clasificar cuando la evidencia no alcance el umbral definido.
+
+4.6. Comparabilidad temporal
+
+Cada fuente debe tener:
+- Periodo de referencia.
+- Fecha de publicación.
+- Fecha de descarga.
+- Versión de metodología.
+- Clasificación usada.
+- Cambios de cobertura.
+- Estado: provisional, semidefinitivo o definitivo, si la fuente lo especifica.
+
+No unir series con rupturas sin documentar y justificar la homologación.
+Cuando la comparabilidad no sea defendible, mostrar una discontinuidad o
+presentar series separadas.
+
+
+5. REGISTRO DE FUENTES Y GOBERNANZA DE DATOS
+--------------------------------------------------------------------------------
+
+Crear data_registry/ como catálogo central. Cada fuente y variable debe
+documentar:
+
+- source_id.
+- Institución responsable.
+- Nombre del producto estadístico.
+- URL oficial y recurso específico.
+- Responsable/contacto institucional, si es público.
+- Frecuencia de actualización.
+- Periodo cubierto.
+- Fecha de publicación y fecha de consulta.
+- Licencia y condiciones de uso.
+- Formato y tamaño.
+- Unidad estadística.
+- Población/universo.
+- Cobertura geográfica.
+- Variables y definiciones.
+- Clasificaciones y versiones.
+- Diseño muestral y factores de expansión.
+- Estado de disponibilidad: identificado, descargado, inspeccionado, validado,
+  publicado, descontinuado.
+- Limitaciones conocidas.
+- Hash SHA-256 del archivo original.
+- Historial de revisiones.
+
+Política de licencias:
+- El código puede publicarse bajo MIT, si todos los componentes lo permiten.
+- Los datos originales conservan la licencia de su institución de origen.
+- Los datos derivados solo pueden recibir una licencia compatible con las
+  condiciones de las fuentes y con el trabajo de transformación realizado.
+- No asignar CC-BY 4.0 a todo el repositorio de datos por defecto.
+- Separar claramente código, documentación, datos originales y datos derivados.
+- Incluir atribución y avisos de licencia por dataset.
+
+La licencia Creative Commons Non-Commercial que aparece en algunos conjuntos de
+SENESCYT requiere especial cuidado: no asumir que puede redistribuirse el
+archivo, ni que un uso comercial está permitido. Revisar el texto de licencia
+y, ante dudas, solicitar autorización o publicar únicamente metadatos y enlaces
+al recurso oficial.
+
+
+6. ARQUITECTURA TÉCNICA
+--------------------------------------------------------------------------------
+
+6.1. Principios
+
+- Monorepo.
+- Monolito modular al inicio; no microservicios prematuros.
+- Pipeline de datos desacoplado de la interfaz web.
+- Procesos reproducibles e idempotentes.
+- Datos originales inmutables.
+- Transformaciones versionadas.
+- Contratos de datos y pruebas automáticas.
+- Separación de datos fuente, intermedios y publicados.
+- API de solo lectura.
+- Minimización de datos personales y cumplimiento de licencias.
+
+6.2. Stack tecnológico propuesto
+
+Lenguaje y procesamiento:
+- Python 3.x como lenguaje principal de integración y análisis.
+- Polars para procesamiento tabular eficiente.
+- Pandas cuando una librería o análisis lo requiera.
+- DuckDB para consultas analíticas locales y sobre Parquet.
+- PyArrow para lectura/escritura y metadatos Parquet.
+- Pydantic para modelos y validación de estructuras.
+- Pandera para validaciones de DataFrames y contratos tabulares.
+- Jupyter para notebooks reproducibles.
+
+Almacenamiento:
+- Apache Parquet como formato principal de datasets analíticos.
+- CSV para interoperabilidad y acceso sencillo.
+- JSON para respuestas API y datos pequeños.
+- DuckDB para consultas y análisis; no es necesario operar un servidor de base
+  de datos para el primer pipeline.
+- PostgreSQL puede incorporarse para metadatos operativos, usuarios
+  administrativos o catálogo transaccional si el producto lo necesita.
+- Los archivos originales deben conservarse separados de los datos derivados.
+
+API:
+- FastAPI.
+- Pydantic.
+- OpenAPI/Swagger.
+- Endpoints inicialmente de solo lectura.
+- Paginación, filtros permitidos, límites de consulta, versionado y caché.
+- No exponer microdatos sensibles ni registros que permitan reidentificación.
+
+SDK:
+- Paquete Python `inti-ec`.
+- DuckDB para consultas sobre Parquet publicados.
+- Exportación a Polars, Pandas, CSV y Parquet.
+- Versionado semántico y documentación de API estable.
+
+Frontend:
+- TypeScript.
+- React con Vite para una aplicación cliente ligera, o Astro si se prioriza
+  contenido estático y páginas informativas.
+- Elegir una sola base de frontend para el MVP; evitar mantener dos stacks.
+- Apache ECharts o Plotly para visualizaciones, evaluando accesibilidad,
+  tamaño del bundle y licencias.
+- Diseño responsive, accesible, con navegación por teclado, contraste
+  suficiente y explicaciones textuales de gráficos.
+- La interfaz debe mostrar siempre fuente, periodo, cobertura y limitaciones.
+
+Documentación y colaboración:
+- Git y GitHub.
+- Markdown.
+- MkDocs Material o documentación equivalente.
+- GitHub Issues, Pull Requests, plantillas y CODEOWNERS.
+- Conventional Commits como convención de equipo.
+
+Automatización y calidad:
+- GitHub Actions para CI y ejecución programada.
+- pytest para pruebas.
+- Ruff para linting y formato Python.
+- mypy o pyright para chequeo estático gradual.
+- Dependabot para actualizaciones.
+- CodeQL para análisis estático cuando esté disponible.
+- Gitleaks para detectar secretos.
+- pip-audit y npm audit para dependencias.
+- Trivy cuando se incorporen imágenes de contenedor.
+- Logs estructurados y reportes de ejecución del pipeline.
+
+6.3. Arquitectura lógica de datos
+
+CAPA RAW:
+- Copias exactas de los archivos descargados, cuando la licencia lo permita.
+- Hash SHA-256.
+- Fecha de descarga.
+- URL y metadatos de origen.
+- No modificar los archivos originales.
+
+CAPA STAGING:
+- Lectura de XLSX, CSV, JSON, ZIP y otros formatos.
+- Normalización técnica de nombres de columnas y tipos.
+- Registro de errores y valores inesperados.
+- Conservación de los valores originales.
+
+CAPA SILVER:
+- Limpieza documentada.
+- Homologación de códigos y categorías.
+- Tratamiento de duplicados conforme a la unidad estadística.
+- Normalización de fechas y territorios.
+- Correspondencias versionadas.
+
+CAPA GOLD:
+- Tablas analíticas listas para consumo.
+- Indicadores calculados y validados.
+- Metadatos, cobertura, calidad y trazabilidad.
+- Publicación en Parquet/CSV/JSON según el caso.
+
+No eliminar ni sobrescribir silenciosamente los cortes anteriores. Cada publicación
+debe poder reconstruirse desde el archivo fuente y la versión del código.
+
+6.4. Estructura sugerida del repositorio
+
+inti/
+|-- .github/
+|   |-- workflows/
+|   |   |-- ci.yml
+|   |   |-- data-source-check.yml
+|   |   |-- scheduled-pipeline.yml
+|   |   |-- security.yml
+|   |-- ISSUE_TEMPLATE/
+|   |-- PULL_REQUEST_TEMPLATE.md
+|-- config/
+|   |-- data_sources.yaml
+|   |-- gold_schema/
+|   |-- classifications/
+|   |   |-- cinef/
+|   |   |-- ciuo/
+|   |   |-- ciiu/
+|   |-- mappings/
+|-- data_registry/
+|   |-- sources/
+|   |-- variables/
+|   |-- licenses/
+|-- data/
+|   |-- raw/                 # local/temporal; no subir archivos restringidos
+|   |-- staging/
+|   |-- silver/
+|   |-- gold/
+|-- pipelines/
+|   |-- extractors/
+|   |-- parsers/
+|   |-- transformations/
+|   |-- validators/
+|   |-- indicators/
+|   |-- publishers/
+|-- packages/
+|   |-- inti_sdk/
+|-- services/
+|   |-- api/
+|-- apps/
+|   |-- explorer/
+|-- notebooks/
+|-- docs/
+|   |-- methodology/
+|   |-- data_dictionary/
+|   |-- source_notes/
+|   |-- api/
+|-- tests/
+|   |-- unit/
+|   |-- integration/
+|   |-- data_quality/
+|-- scripts/
+|-- CONTRIBUTING.md
+|-- CODE_OF_CONDUCT.md
+|-- SECURITY.md
+|-- LICENSES.md
+|-- README.md
+
+Los archivos grandes o con licencia restrictiva no deben versionarse en Git.
+Los datos procesados se publican solo si sus licencias y condiciones lo permiten.
+
+
+7. PIPELINE, ACTUALIZACIÓN Y QUALITY GATES
+--------------------------------------------------------------------------------
+
+El pipeline debe detectar nuevas publicaciones, pero no asumir que todas las
+fuentes se actualizan semanalmente. La frecuencia de revisión se define según
+la periodicidad oficial de cada producto.
+
+Flujo:
+1. Consultar el catálogo oficial y detectar nuevos recursos o cambios.
+2. Registrar fecha, URL, metadatos y estado de la fuente.
+3. Descargar a un entorno temporal cuando esté permitido.
+4. Calcular SHA-256 y conservar evidencia de origen.
+5. Comparar el archivo con la versión anterior.
+6. Parsear y transformar.
+7. Ejecutar validaciones de esquema, contenido, estadística y metodología.
+8. Generar reportes de calidad y diferencias.
+9. Solicitar revisión humana para cambios de estructura, clasificación,
+   cobertura o resultados inesperados.
+10. Publicar únicamente si se aprueban todas las validaciones requeridas.
+11. Registrar la versión publicada y el código utilizado.
+
+Quality Gates obligatorias:
+- Integridad: archivo legible, tamaño razonable, hash registrado.
+- Esquema: columnas y tipos esperados.
+- Dominio: códigos válidos según diccionarios.
+- Completitud: nulos y faltantes medidos y documentados.
+- Unicidad: duplicados evaluados según unidad estadística, no eliminados a ciegas.
+- Consistencia: sumas, rangos, fechas y relaciones internas.
+- Estadística: pesos, tamaños muestrales y precisión cuando corresponda.
+- Comparabilidad: clasificación y metodología compatibles.
+- Licencia: publicación autorizada.
+- Reproducibilidad: ejecución registrada con versión de código y parámetros.
+
+Si falla una validación:
+- No publicar automáticamente.
+- Conservar logs y reporte.
+- Abrir Issue con fuente, versión y error.
+- Solicitar revisión de una persona responsable.
+- No corregir un archivo fuente silenciosamente.
+
+Las actualizaciones automáticas pueden abrir Pull Requests; no deben publicar
+nuevas cifras de forma incondicional cuando hay cambios metodológicos o
+estadísticos importantes.
+
+
+8. API, DATASETS Y PUBLICACIÓN
+--------------------------------------------------------------------------------
+
+Formatos:
+- Parquet: formato principal para análisis y descargas eficientes.
+- CSV: interoperabilidad y hojas de cálculo.
+- JSON: API y recursos pequeños.
+- Diccionarios en CSV/JSON/YAML según el caso.
+
+Cada dataset publicado debe incluir:
+- Identificador y versión.
+- Descripción.
+- Fuente y enlace al archivo original.
+- Fecha de corte y fecha de descarga.
+- Periodo de referencia.
+- Unidad estadística.
+- Cobertura geográfica.
+- Variables y diccionario.
+- Transformaciones aplicadas.
+- Limitaciones y rupturas metodológicas.
+- Licencia y atribución.
+- Hash del archivo original y del artefacto publicado.
+- Versión del pipeline.
+
+API inicial:
+- GET /v1/sources
+- GET /v1/datasets
+- GET /v1/careers
+- GET /v1/institutions
+- GET /v1/territories
+- GET /v1/indicators
+- GET /v1/series
+- GET /v1/methodologies
+
+Los endpoints concretos deben definirse a partir del modelo de datos validado.
+No exponer filtros que sugieran granularidad inexistente.
+
+SDK `inti-ec`:
+- Consultar catálogo y versiones.
+- Descargar o consultar datasets publicados.
+- Cargar Parquet con DuckDB.
+- Exportar resultados a Pandas/Polars.
+- Obtener metadatos y advertencias de cobertura.
+- Mantener compatibilidad semántica entre versiones.
+
+Publicación:
+- GitHub para código, issues, documentación y releases.
+- GitHub Releases para artefactos pequeños/medianos cuando sea adecuado.
+- Hugging Face Datasets o repositorio de datos equivalente como espejo opcional,
+  solo cuando la licencia lo permita.
+- Zenodo u otro repositorio persistente puede evaluarse para snapshots citables.
+- API y frontend pueden desplegarse en servicios estáticos o serverless.
+- No prometer operación gratuita permanente: los límites, cuotas y políticas de
+  proveedores cambian. Diseñar para poder migrar de proveedor.
+
+Evitar depender de un único proveedor de alojamiento. Mantener manifiestos,
+metadatos y artefactos exportables.
+
+
+9. SEGURIDAD, PRIVACIDAD Y GOBERNANZA OPEN SOURCE
+--------------------------------------------------------------------------------
+
+Seguridad:
+- Principio de mínimo privilegio en GitHub Actions.
+- No almacenar tokens ni credenciales en el repositorio.
+- Gitleaks en CI.
+- Dependencias fijadas y revisadas.
+- CodeQL y auditoría de dependencias cuando aplique.
+- Separar entornos de desarrollo, pruebas y publicación.
+- Revisar enlaces y archivos descargados de fuentes externas.
+- No ejecutar macros ni contenido activo de archivos de origen.
+- Mantener SECURITY.md con proceso privado de reporte.
+
+Privacidad:
+- Priorizar estadísticas agregadas.
+- No publicar microdatos personales ni identificadores.
+- Revisar riesgo de reidentificación en cruces de grupos pequeños.
+- Aplicar supresión o agrupación de celdas cuando sea necesario.
+- Respetar las condiciones de acceso y confidencialidad de INEC y demás fuentes.
+- No intentar reconstruir identidades a partir de registros anonimizados.
+
+Gobernanza:
+- CODEOWNERS por dominio.
+- Pull Requests con revisión.
+- Registro de decisiones arquitectónicas (ADR).
+- Política de versionado de datos.
+- Política de corrección de errores.
+- Código de conducta.
+- Guía de contribución.
+- Reconocimiento de autores y colaboradores.
+- Transparencia sobre limitaciones y financiación.
+
+Licencias:
+- Código: MIT como opción inicial, tras revisar dependencias.
+- Documentación: CC BY 4.0 como opción, si los contenidos son propios.
+- Datos derivados: licencia definida individualmente según las licencias de origen.
+- Datos oficiales: conservar licencia y atribución original; no relicenciar
+  automáticamente.
+- No usar "CC BY 4.0 para todos los datos" como regla universal.
+
+
+10. INDICADORES Y CATÁLOGO DE MÉTRICAS
+--------------------------------------------------------------------------------
+
+Cada indicador debe tener una ficha técnica independiente.
+
+Campos mínimos de la ficha:
+- indicator_id.
+- Nombre y descripción.
+- Pregunta que responde.
+- Fórmula.
+- Numerador y denominador.
+- Unidad de medida.
+- Población de referencia.
+- Unidad de análisis.
+- Fuente(s).
+- Periodo.
+- Cobertura territorial.
+- Ponderación.
+- Método de estimación.
+- Criterios de publicación/supresión.
+- Limitaciones.
+- Interpretación permitida.
+- Interpretación que NO debe hacerse.
+- Versión.
+
+Ejemplos de indicadores que pueden desarrollarse cuando exista cobertura:
+- Matrícula por periodo y carrera.
+- Variación interanual de matrícula.
+- Graduados por periodo, según unidad fuente.
+- Oferta académica por institución y territorio.
+- Distribución de programas por modalidad.
+- Condición de actividad de población con título superior, si la muestra permite.
+- Ingreso laboral por grupo poblacional, con ponderación y precisión.
+- Empleo registrado por actividad económica y territorio.
+- Plazas registradas por actividad económica y territorio.
+- Distribución territorial de empresas por CIIU.
+- Relación descriptiva entre evolución educativa y contexto laboral.
+
+No crear un indicador solo porque se pueda calcular matemáticamente. Primero
+definir qué fenómeno mide y si la fuente lo representa.
+
+
+11. PILOTO INICIAL: INGENIERÍA DE SOFTWARE
+--------------------------------------------------------------------------------
+
+El primer caso de estudio será Ingeniería de Software o la denominación exacta
+que corresponda a los registros oficiales. No se deben mezclar automáticamente
+carreras de ingeniería, tecnologías, programas técnicos ni nombres parecidos.
+
+Evidencia institucional localizada:
+Un informe de rendición de cuentas de la Escuela Politécnica Nacional (EPN)
+incluye una tabla de graduados por carrera. En esa tabla aparecen:
+- "Software", bajo Ingeniería: 17 en 2022 y 35 en 2023.
+- "Desarrollo de software", bajo Tecnología: 9 (2019), 33 (2020), 40 (2021),
+  106 (2022) y 41 (2023).
+- "Tecnologías de la Información", bajo Ingeniería: 17 (2019), 25 (2020),
+  31 (2021), 65 (2022) y 51 (2023).
+
+Fuente:
+Informe de Rendición de Cuentas EPN 2023, tabla de estudiantes graduados por
+carrera, página 29.
+https://webhistorico.epn.edu.ec/wp-content/uploads/2024/05/Informe_RDC_2023_v3_VF.pdf#page=29
+
+Interpretación:
+- Son cifras institucionales publicadas por una sola IES.
+- No representan el total nacional.
+- No informan por sí solas empleabilidad, salario ni demanda.
+- "Software", "Desarrollo de software" y "Tecnologías de la Información" deben
+  conservarse como denominaciones distintas hasta validar equivalencias.
+- No afirmar que la fila "Software" equivale a una carrera nacional denominada
+  exactamente "Ingeniería de Software" sin confirmar el registro académico.
+
+Objetivo del piloto:
+1. Construir el registro de carrera conservando denominación original.
+2. Integrar oferta académica y matrícula si la base de SENESCYT permite esa
+   granularidad.
+3. Integrar graduados de fuentes institucionales cuando no exista una serie
+   nacional pública comparable.
+4. Explorar variables ENEMDU relacionadas con título, ocupación e ingresos,
+   aplicando diseño muestral y pruebas de precisión.
+5. Añadir contexto REESS/REEM por actividad económica y territorio, sin
+   presentarlo como demanda directa de ingenieros de software.
+6. Publicar un informe de cobertura que indique qué preguntas puede y no puede
+   responder el piloto.
+
+Criterio de éxito:
+El piloto será exitoso si demuestra trazabilidad, reproducibilidad y límites
+claros, incluso si algunos indicadores terminan con estado "información
+insuficiente".
+
+
+12. ROADMAP REALISTA
+--------------------------------------------------------------------------------
+
+FASE 0 - Inventario y verificación de datos
+- Crear registro de fuentes y licencias.
+- Descargar los XLSX, CSV, ZIP y diccionarios oficiales identificados.
+- Inspeccionar estructura, cobertura, variables, unidades y calidad.
+- Confirmar qué fuentes se pueden redistribuir.
+- Publicar un informe de disponibilidad: confirmado, parcial, no disponible,
+  requiere convenio o requiere extracción manual.
+
+Entregable:
+Catálogo de fuentes y matriz de disponibilidad por indicador.
+
+FASE 1 - Fundaciones y primer pipeline
+- Crear monorepo y estándares de contribución.
+- Implementar capas RAW, STAGING, SILVER y GOLD.
+- Crear validadores y registro de ejecución.
+- Procesar una fuente educativa y una fuente laboral como pruebas separadas.
+- Publicar diccionarios y primer dataset derivado permitido.
+
+Entregable:
+Pipeline reproducible y primera publicación auditada.
+
+FASE 2 - Catálogo educativo
+- Integrar oferta académica.
+- Procesar matrícula histórica cuando el XLSX confirme las dimensiones.
+- Construir identificadores normalizados sin borrar nombres originales.
+- Implementar exploración por carrera e institución.
+
+Entregable:
+Primer módulo público de educación superior.
+
+FASE 3 - Contexto laboral y territorial
+- Integrar ENEMDU con metodología de encuestas.
+- Integrar REESS y REEM como estadísticas administrativas agregadas.
+- Añadir MDT como referencia normativa, no como salario observado.
+- Publicar indicadores solo cuando haya cobertura y precisión suficientes.
+
+Entregable:
+Módulo laboral contextualizado, con advertencias y fichas metodológicas.
+
+FASE 4 - Correspondencias y análisis
+- Construir matriz CINE-F / CIUO / CIIU versionada.
+- Revisar correspondencias con expertos y documentación.
+- Crear notebooks reproducibles.
+- Diseñar señales de expansión, estabilidad o presión laboral.
+- Validar interpretaciones y umbrales.
+
+Entregable:
+Análisis integrados con trazabilidad y evaluación de incertidumbre.
+
+FASE 5 - API y SDK
+- Publicar API de solo lectura.
+- Publicar paquete Python inti-ec.
+- Añadir ejemplos, documentación y control de versiones.
+- Probar consumo externo.
+
+Entregable:
+Infraestructura reutilizable por terceros.
+
+FASE 6 - Explorador público y comunidad
+- Construir la experiencia guiada de cuatro dimensiones.
+- Mejorar accesibilidad, visualización y explicaciones.
+- Abrir contribuciones por módulos.
+- Publicar hoja de ruta y reportes de calidad.
+
+Entregable:
+Plataforma pública integrada.
+
+Las fases son hitos de alcance, no promesas de semanas. La duración depende de
+la descarga, calidad, estructura y licencia de las fuentes, además del tamaño
+del equipo. No comprometer fechas antes de terminar la Fase 0.
+
+
+13. CRITERIOS DE ACEPTACIÓN Y CALIDAD
+--------------------------------------------------------------------------------
+
+Un dataset no puede marcarse como PUBLICADO si:
+- No tiene fuente y versión identificables.
+- No tiene diccionario y unidad estadística.
+- No se ha revisado su licencia.
+- No supera las validaciones definidas.
+- No documenta transformaciones.
+- No registra limitaciones y cobertura.
+- No puede reproducirse con el código y parámetros declarados.
+
+Un indicador no puede marcarse como VALIDADO si:
+- No tiene fórmula y población de referencia.
+- Mezcla unidades incompatibles.
+- Omite ponderaciones necesarias.
+- Ignora el diseño muestral de una encuesta.
+- Presenta resultados por debajo de la precisión mínima establecida.
+- Confunde actividad económica con ocupación o vacantes.
+- Confunde títulos registrados con personas únicas.
+- No advierte rupturas metodológicas.
+
+La interfaz debe distinguir visualmente:
+- Dato oficial publicado por la fuente.
+- Dato transformado por Inti.
+- Estimación estadística.
+- Indicador contextual o proxy.
+- Resultado experimental.
+- Información no disponible.
+
+Debe existir un enlace desde cada indicador hacia su ficha metodológica y
+fuente de origen.
+
+
+14. RIESGOS Y RESPUESTAS
+--------------------------------------------------------------------------------
+
+Riesgo: las fuentes no tienen el detalle esperado.
+Respuesta: publicar matriz de disponibilidad y reducir granularidad sin
+inventar desagregaciones.
+
+Riesgo: cambios de estructura en archivos oficiales.
+Respuesta: contratos de datos, pruebas, hashes y revisión humana.
+
+Riesgo: muestras pequeñas para una carrera.
+Respuesta: no publicar estimación puntual; agrupar solo con justificación
+metodológica o mostrar "muestra insuficiente".
+
+Riesgo: confundir título con ocupación.
+Respuesta: matriz de correspondencias explícita, probabilística cuando aplique,
+versionada y revisada.
+
+Riesgo: confundir empresas con vacantes.
+Respuesta: separar actividad empresarial, plazas registradas y vacantes.
+
+Riesgo: licencias incompatibles con redistribución.
+Respuesta: registro legal por dataset, publicar enlaces o metadatos cuando no
+se permita redistribuir.
+
+Riesgo: costos y límites de alojamiento.
+Respuesta: arquitectura portable, formatos abiertos y publicación desacoplada
+del proveedor.
+
+Riesgo: proyecto demasiado amplio para un equipo pequeño.
+Respuesta: fases, un piloto acotado, automatización y criterios de aceptación.
+
+Riesgo: indicadores mal interpretados por usuarios.
+Respuesta: textos explicativos, unidades, fuentes, incertidumbre y limitaciones
+visibles en la interfaz.
+
+
+15. FUENTES OFICIALES Y REFERENCIAS INICIALES
+--------------------------------------------------------------------------------
+
+SENESCYT - Matrícula UEP 2015-2023:
+https://www.datosabiertos.gob.ec/dataset/base-de-datos-de-matricula-de-uep-ano-2021
+
+SENESCYT - Oferta académica IES:
+https://www.datosabiertos.gob.ec/dataset/base-de-datos-de-oferta-academica-de-ies
+
+CES - Manual del visualizador de oferta vigente:
+https://appcmi.ces.gob.ec/oferta_vigente/manual_usuario_oferta_vigente/
+
+INEC - ENEMDU 2025:
+https://www.ecuadorencifras.gob.ec/enemdu-2025/
+
+INEC - Metodología ENEMDU 2026, diseño muestral:
+https://www.ecuadorencifras.gob.ec/documentos/web-inec/EMPLEO/2026/Trimestre_I/2026_I_Metodologia_ENEMDU.pdf
+
+INEC - REESS:
+https://www.ecuadorencifras.gob.ec/registro-empleo-seguridad-social/
+
+INEC - Homologación y caracterización de registros de empleo y empresas:
+https://www.ecuadorencifras.gob.ec/documentos/web-inec/Bibliotecas/Libros/Caracterizacion_y_homologacion_de_los_registros_de_empleo_y_empresas.pdf
+
+INEC - REEM, materiales relacionados:
+https://anda.inec.gob.ec/anda5/index.php/catalog/1103/related-materials
+
+MDT - Biblioteca:
+https://www.trabajo.gob.ec/biblioteca/
+
+CACES - Acompañamiento a carreras:
+https://www.caces.gob.ec/acompanamiento-carreras/
+
+CACES - Evaluación externa con fines de acreditación:
+https://www.caces.gob.ec/evaluacion-externa-con-fines-de-acreditacion/
+
+EPN - Informe de Rendición de Cuentas 2023, página 29:
+https://webhistorico.epn.edu.ec/wp-content/uploads/2024/05/Informe_RDC_2023_v3_VF.pdf#page=29
+
+
+16. ESTADO DE VERIFICACIÓN A LA FECHA DE ESTA VERSIÓN
+--------------------------------------------------------------------------------
+
+Confirmado mediante páginas y documentación oficiales consultadas:
+- Existe una base SENESCYT de matrícula UEP 2015-2023 en XLSX, con diccionario
+  y perfil de metadatos PDF, actualización publicada 28-04-2025.
+- Existe una base SENESCYT de oferta académica de IES en XLSX, con diccionario
+  y metadatos PDF, actualización publicada 06-03-2025.
+- El visualizador CES ofrece filtros de oferta académica, incluidos provincia
+  y cantón, y opciones de exportación.
+- ENEMDU incluye variables de empleo, ocupación, ingresos y título superior;
+  requiere factores de expansión y análisis de diseño muestral.
+- La metodología ENEMDU consultada diferencia dominios mensuales, trimestrales
+  y anuales; la anual contempla 24 provincias, no todos los cantones.
+- REESS ofrece información de empleo/plazas/sueldos registrados y actividad
+  económica, pero no identifica automáticamente la carrera universitaria.
+- REEM ofrece información de empresas y actividad económica, pero no equivale
+  a vacantes por profesión.
+- MDT publica tablas sectoriales de mínimos legales, que no son salarios
+  promedio observados por carrera.
+- CACES publica procesos e información de evaluación/acreditación; no se ha
+  confirmado un dataset histórico único con cobertura completa por carrera.
+- El informe EPN 2023 contiene cifras institucionales de graduados para
+  determinadas denominaciones relacionadas con software.
+
+No confirmado todavía:
+- Que la base SENESCYT de matrícula tenga todas las desagregaciones necesarias
+  por carrera, provincia, cantón y modalidad. Debe inspeccionarse el XLSX.
+- Que exista una serie nacional completa y homogénea de graduados por carrera.
+- Que ENEMDU permita estimaciones precisas de empleo e ingresos para cada
+  carrera y provincia.
+- Que exista un dataset público histórico de vacantes por ocupación y territorio
+  con cobertura suficiente.
+- Que se pueda estimar saturación laboral por carrera con precisión nacional.
+- Que todas las fuentes permitan redistribución de sus archivos originales.
+
+Nota de ejecución:
+En la investigación preparatoria se identificaron recursos y documentación
+oficiales, pero no se completó la descarga binaria de todos los XLSX/ZIP
+originales. Por tanto, este documento distingue los metadatos y variables
+identificados de los archivos que todavía deben descargarse e inspeccionarse.
+No se debe afirmar que los archivos originales ya fueron procesados.
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================

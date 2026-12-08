@@ -1,0 +1,13 @@
+[project]
+name = "inti-cli"
+version = "0.1.0.dev0"
+description = "CLI de catálogo y quality gates de Inti."
+requires-python = ">=3.12"
+dependencies = ["inti-core", "inti-pipeline"]
+
+[project.scripts]
+inti = "inti_cli.app:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"

@@ -1,0 +1,46 @@
+[project]
+name = "inti-ec-workspace"
+version = "0.1.0.dev0"
+description = "Fundaciones reproducibles del observatorio Inti para Ecuador."
+requires-python = ">=3.12"
+dependencies = ["inti-core", "inti-cli", "inti-api", "inti-ec", "inti-pipeline"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8", "mypy>=1.13", "httpx>=0.27", "pip-audit>=2.7"]
+docs = ["mkdocs>=1.6"]
+api = ["fastapi>=0.115", "uvicorn[standard]>=0.32"]
+sdk = ["httpx>=0.27"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.workspace]
+members = ["packages/*", "services/*"]
+
+[tool.uv.sources]
+inti-core = { workspace = true }
+inti-cli = { workspace = true }
+inti-api = { workspace = true }
+inti-ec = { workspace = true }
+inti-pipeline = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "PTH", "RET"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"packages/pipeline/src/inti_pipeline/reess.py" = ["RUF001"]
+"tests/unit/test_parsers.py" = ["RUF001"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["inti_core", "inti_cli"]
