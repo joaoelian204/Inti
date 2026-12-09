@@ -8,4 +8,6 @@ Datos originales: licencia y atribución de la institución responsable. Inti no
 - REESS: página oficial con CC BY 4.0. Derivados atribuyen INEC y explican normalización.
 - Resto: permisos pendientes; ninguna incorporación a GOLD sin revisar.
 
+El README y el perfil público de la API muestran cifras solo de datasets con redistribución permitida; los demás aparecen únicamente con metadatos. Véase [ADR 0002](docs/adr/0002-licencia-mas-restrictiva.md).
+
 Las notas técnicas propias se distribuyen con el código. El documento base recibido y cualquier documento oficial conservan sus derechos originales; no se relicencian automáticamente.

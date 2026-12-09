@@ -19,5 +19,28 @@ nav:
   - API y SDK: api/README.md
   - Diccionario: data_dictionary/README.md
   - Roadmap: roadmap.md
-  - Decisiones: adr/0001-monolito-modular.md
-  - Plan base: plan-maestro/README.md
+  - Decisiones:
+      - Monolito modular: adr/0001-monolito-modular.md
+      - Licencia más restrictiva: adr/0002-licencia-mas-restrictiva.md
+      - README vivo: adr/0003-readme-vivo.md
+      - Denominaciones originales: adr/0004-denominaciones-originales.md
+  - Notas de fuentes: source_notes/README.md
+  - Plan maestro:
+      - Presentación: plan-maestro/README.md
+      - 0. Resumen ejecutivo: plan-maestro/secciones/00.md
+      - 1. Identidad y objetivos: plan-maestro/secciones/01.md
+      - 2. Producto y experiencia: plan-maestro/secciones/02.md
+      - 3. Disponibilidad de datos: plan-maestro/secciones/03.md
+      - 4. Modelo conceptual: plan-maestro/secciones/04.md
+      - 5. Registro y gobernanza: plan-maestro/secciones/05.md
+      - 6. Arquitectura técnica: plan-maestro/secciones/06.md
+      - 7. Pipeline y quality gates: plan-maestro/secciones/07.md
+      - 8. API y publicación: plan-maestro/secciones/08.md
+      - 9. Seguridad y privacidad: plan-maestro/secciones/09.md
+      - 10. Indicadores: plan-maestro/secciones/10.md
+      - 11. Piloto Ingeniería de Software: plan-maestro/secciones/11.md
+      - 12. Roadmap: plan-maestro/secciones/12.md
+      - 13. Criterios de aceptación: plan-maestro/secciones/13.md
+      - 14. Riesgos: plan-maestro/secciones/14.md
+      - 15. Referencias: plan-maestro/secciones/15.md
+      - 16. Estado de verificación: plan-maestro/secciones/16.md

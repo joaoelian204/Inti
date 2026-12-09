@@ -17,7 +17,7 @@ El archivo base se conserva como referencia histórica. Las decisiones nuevas, a
 - [Diccionario de datos](data_dictionary/README.md): contrato de variables publicadas.
 - [API](api/README.md): superficie de solo lectura y criterios de publicación.
 - [Roadmap](roadmap.md): avance implementado y siguiente trabajo seguro.
-- [ADR](adr/0001-monolito-modular.md): decisiones arquitectónicas registradas.
+- ADR: [0001 monolito modular](adr/0001-monolito-modular.md), [0002 licencia más restrictiva](adr/0002-licencia-mas-restrictiva.md), [0003 README vivo](adr/0003-readme-vivo.md), [0004 denominaciones originales](adr/0004-denominaciones-originales.md).
 
 ## Regla de actualización
 

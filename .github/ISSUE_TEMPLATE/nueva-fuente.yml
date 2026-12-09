@@ -1,0 +1,28 @@
+name: Nueva fuente de datos
+description: Proponer una fuente oficial para el registro
+labels: [fuente]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL oficial del recurso
+    validations:
+      required: true
+  - type: input
+    id: institution
+    attributes:
+      label: Institución responsable
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Licencia declarada
+      description: Copia el texto o enlace de licencia tal como aparece en la fuente.
+    validations:
+      required: true
+  - type: textarea
+    id: coverage
+    attributes:
+      label: Qué mide y con qué granularidad
+      description: Unidad estadística, periodo, cobertura territorial y limitaciones conocidas.

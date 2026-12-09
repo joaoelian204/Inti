@@ -1,0 +1,20 @@
+name: Error
+description: Algo no funciona como se espera
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Qué ocurrió
+      description: Comando ejecutado, resultado obtenido y resultado esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: run
+    attributes:
+      label: Reporte de ejecución
+      description: Pega el contenido relevante de `data/runs/latest/` si aplica. No incluyas datos personales.
+  - type: input
+    id: version
+    attributes:
+      label: Versión o commit
