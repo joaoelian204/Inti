@@ -1,6 +1,8 @@
 # Diccionario
 
-Cada release incluye dictionary.json con tipos, y manifest.json con unidad, cobertura, licencia, fuente, hashes y transformaciones.
+Cada release incluye `dictionary.json` y `manifest.json`. El diccionario declara, por campo, el tipo (`type`), la columna o elemento de origen (`source_field`) y una definición (`description`). El manifiesto añade unidad, cobertura, licencia, fuente, hashes y transformaciones.
+
+El pipeline falla si un campo publicado no tiene definición: no se publica una columna sin documentar. Las definiciones viven en `packages/pipeline/src/inti_pipeline/definitions.py` (`FIELD_DEFINITIONS`).
 
 ## Oferta
 

@@ -4,7 +4,7 @@ export type Career = { record_id: string; career: string; institution: string; i
 export type Dataset = { dataset_id: string; version: string; status: string; row_count: number; periods: string[];
   source_url: string; retrieved_at: string; license: string; license_url: string; attribution: string;
   unit: string; coverage: string; limitations: string[]; public_eligible: boolean;
-  dictionary: { field: string; type: string }[] };
+  dictionary: { field: string; type: string; source_field?: string; description?: string }[] };
 export type Series = { indicator_id: string; name: string; period: string; value: number; unit: string; territory: string; original_value: string };
 export type Source = { source_id: string; institution: string; product: string; official_url: string;
   verification_stage: string; notes: string[]; dataset: Dataset | null; connector_status: string;

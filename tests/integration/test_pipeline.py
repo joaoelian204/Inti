@@ -94,10 +94,34 @@ def test_report_updates_coverage_and_verified_data(project):
     )
     update_readme(project)
     text = (project / "README.md").read_text()
-    assert "| inec_reess | published | 4 | 2026-03 |" in text
-    assert "Sin datos locales" in text
+    assert "| ✅ | [Registro Estadístico de Empleo en la Seguridad Social]" in text
+    assert "| 4 filas · 2026-03 |" in text
+    assert "| 🔎 | [Base estadística de matrícula de UEP 2015-2023]" in text
     assert "Empleo registrado" in text
     assert "1.000" in text
+
+
+def test_report_hides_figures_of_restricted_datasets(project):
+    run_source(project, "inec_reess")
+    path = project / "data/gold/catalog.json"
+    items = json.loads(path.read_text())
+    items[0]["public_eligible"] = False
+    path.write_text(json.dumps(items))
+    (project / "README.md").write_text(
+        "<!-- inti-status:start -->\n<!-- inti-status:end -->\n<!-- inti-summary:start -->\n<!-- inti-summary:end -->\n"
+    )
+    update_readme(project)
+    text = (project / "README.md").read_text()
+    assert "| 🔒 | [Registro Estadístico de Empleo en la Seguridad Social]" in text
+    assert "Release validado con **4 filas**" in text
+    assert "1.000" not in text
+
+
+def test_release_dictionary_documents_every_field(project):
+    run_source(project, "inec_reess")
+    dictionary = manifests(project)[0]["dictionary"]
+    assert dictionary
+    assert all(entry["description"] and entry["source_field"] for entry in dictionary)
 
 
 def test_public_profile_excludes_unreviewed_license(project):

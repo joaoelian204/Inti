@@ -7,7 +7,7 @@ from typing import Any
 import polars as pl
 from inti_core import load_registry
 
-from inti_pipeline.definitions import LABOR_LIMITS, OFFER_ID, OFFER_LIMITS, SOURCE_URLS
+from inti_pipeline.definitions import FIELD_DEFINITIONS, LABOR_LIMITS, OFFER_ID, OFFER_LIMITS, SOURCE_URLS
 from inti_pipeline.releases import artifact_path, manifests
 from inti_pipeline.storage import digest, write_json
 
@@ -62,7 +62,19 @@ def _write_release(
         frame.write_parquet(staging / "data.parquet", compression="zstd")
         frame.write_csv(staging / "data.csv")
         write_json(staging / "data.json", records)
-        dictionary = [{"field": name, "type": str(dtype)} for name, dtype in frame.schema.items()]
+        definitions = FIELD_DEFINITIONS[source_id]
+        missing = set(frame.columns) - set(definitions)
+        if missing:
+            raise ValueError(f"Campos sin definición en el diccionario: {sorted(missing)}")
+        dictionary = [
+            {
+                "field": name,
+                "type": str(dtype),
+                "source_field": definitions[name][0],
+                "description": definitions[name][1],
+            }
+            for name, dtype in frame.schema.items()
+        ]
         write_json(staging / "dictionary.json", dictionary)
         item = {
             "dataset_id": source_id,
